@@ -8,25 +8,25 @@ const services = [
     icon: Workflow,
     title: "Workflow Automation",
     description:
-      "Connect your apps and automate repetitive tasks with tools like n8n, Make, and Zapier — saving hours of manual work every week.",
+      "I connect the apps you already use — Airtable, Gmail, Google Calendar, WhatsApp — with n8n, Make, or Zapier, so data moves between them without anyone copying and pasting.",
   },
   {
     icon: Bot,
     title: "AI Agent Development",
     description:
-      "Custom AI agents that can research, write, plan, and take action — built on top of GPT, Claude, and other leading models.",
+      "Agents built on GPT and Claude that do real work: qualify a lead, look up an answer in your knowledge base, book an appointment, or escalate to a human when needed.",
   },
   {
     icon: MessageSquare,
-    title: "Chatbot Integration",
+    title: "Chatbot & Voice Assistants",
     description:
-      "Smart chatbots for your website, WhatsApp, or Slack that handle support, bookings, and lead generation around the clock.",
+      "Chatbots for your website, WhatsApp, or Telegram, and voice agents that answer your phone line — handling support, orders, and bookings when you can't.",
   },
   {
     icon: Cog,
     title: "Custom AI Tools",
     description:
-      "Bespoke internal tools and dashboards powered by AI — from content generators to data processors tailored to your workflow.",
+      "Internal tools built around your specific process — triage systems, report generators, data pipelines — rather than off-the-shelf software you have to adapt to.",
   },
 ];
 
@@ -40,8 +40,10 @@ export default function Services() {
         transition={{ duration: 0.6 }}
         className="mb-12 text-center"
       >
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">Services</h2>
-        <p className="mt-4 text-2xl font-semibold sm:text-3xl">What I can build for you</p>
+        <span className="text-sm font-semibold uppercase tracking-widest text-accent">
+          Services
+        </span>
+        <h2 className="mt-4 text-2xl font-semibold sm:text-3xl">What I can build for you</h2>
       </motion.div>
 
       <div className="grid gap-6 sm:grid-cols-2">

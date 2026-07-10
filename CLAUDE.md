@@ -1,1 +1,41 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 @AGENTS.md
+
+## Commands
+
+- `npm run dev` — start the dev server (Turbopack) at http://localhost:3000
+- `npm run build` — production build
+- `npm run start` — serve the production build
+- `npm run lint` — ESLint (flat config via `eslint-config-next`)
+
+There is no test suite in this repo.
+
+## Architecture
+
+This is a single-page Next.js 16 (App Router) portfolio site. There is exactly one route (`src/app/page.tsx`), which renders a fixed stack of section components in order:
+
+```
+Navbar → Hero → About → Skills → Services → Projects → Contact
+```
+
+Each section is a self-contained client component (`"use client"`) in `src/components/`, scroll-linked via matching `id` attributes (`#home`, `#projects`, `#contact`, etc.) that the Navbar and Hero CTAs link to with plain anchor hashes — there is no router-based navigation between sections.
+
+Content is data-driven inline within each component, not pulled from a CMS or external source:
+- `Projects.tsx` — a `projects` array of objects (title, description, tags, image, link). **Order in this array is the literal display order** on the page; reordering the portfolio means reordering this array.
+- `Skills.tsx`, `Services.tsx`, `Contact.tsx` (socials list) follow the same pattern — edit the local array/object, not a config file.
+
+Styling is Tailwind CSS v4 using the `@theme inline` mechanism in `src/app/globals.css`, which maps CSS custom properties (`--background`, `--foreground`, `--accent`, `--accent-2`, `--muted`, `--border`, `--surface`) to Tailwind color tokens (`bg-background`, `text-accent`, `border-border`, etc.). Change the site's color palette by editing the `:root` custom properties in `globals.css`, not by hardcoding hex values in components.
+
+Animations use `framer-motion` (`motion.div`/`motion.a` with `initial`/`whileInView`/`viewport` props) — this is the established pattern for any new section entering the viewport.
+
+Images go through `next/image`. Project screenshots live under `public/projects/<project-slug>/`; the headshot is `public/headshot.png`.
+
+## Deployment
+
+- Hosted on Netlify (site: `tolulope-fatoyinbo-portfolio`, ID `c78dbcad-e0ad-4f88-8ea8-d0d95594bb92`), built via `@netlify/plugin-nextjs`. Build settings (command `npm run build`, publish `.next`) are configured in the Netlify UI, not a `netlify.toml` in the repo root.
+- Source is mirrored to GitHub at `teejay26814/portfolio` (public).
+- Deploy from the CLI with `netlify deploy --prod --build`. On Windows, a stale `next dev`/`next build` process can hold a file lock on `.next` and make the plugin's `onPostBuild` rename step fail with "Failed publishing static content" — if that happens, kill leftover Node processes and `rm -rf .next` before retrying.
+- The GitHub repo is not connected to Netlify's git-based auto-deploy; deploys are pushed manually via the CLI after pushing to GitHub.

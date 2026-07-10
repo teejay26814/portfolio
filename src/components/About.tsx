@@ -2,9 +2,17 @@
 
 import { motion } from "framer-motion";
 
-const stats = [
-  { value: "20+", label: "Automations built" },
-  { value: "10+", label: "AI agents shipped" },
+const highlights = [
+  {
+    title: "End-to-end delivery",
+    description:
+      "From intake and AI logic to error alerts and reporting — nothing ships without monitoring.",
+  },
+  {
+    title: "A demo for every build",
+    description:
+      "Each project in this portfolio has a recorded walkthrough showing the system running.",
+  },
 ];
 
 export default function About() {
@@ -17,16 +25,19 @@ export default function About() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">About</h2>
-          <p className="mt-4 text-2xl font-semibold leading-snug sm:text-3xl">
-            I help businesses save time by turning manual, repetitive work into smart automated
-            systems.
-          </p>
+          <span className="text-sm font-semibold uppercase tracking-widest text-accent">
+            About
+          </span>
+          <h2 className="mt-4 text-2xl font-semibold leading-snug sm:text-3xl">
+            I turn repetitive business processes into automated systems.
+          </h2>
           <p className="mt-6 text-muted">
-            With a background in no-code platforms and a passion for AI, I build end-to-end
-            solutions — from connecting your favorite apps with automation flows, to deploying
-            custom AI agents and chatbots that handle real tasks. My focus is always on clean,
-            reliable systems that just work.
+            I work mainly with n8n, Make, and the OpenAI and Anthropic APIs, building
+            complete automations: customer support assistants, voice ordering agents,
+            lead qualification pipelines, and scheduled workflows that keep data in
+            sync. Every system I hand over includes failure alerts and regular
+            reports, so you know it&apos;s working — and hear about it immediately when
+            something needs attention.
           </p>
         </motion.div>
 
@@ -37,13 +48,13 @@ export default function About() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1"
         >
-          {stats.map((stat) => (
+          {highlights.map((item) => (
             <div
-              key={stat.label}
+              key={item.title}
               className="rounded-2xl border border-border bg-surface p-6 text-center md:text-left"
             >
-              <div className="text-3xl font-semibold gradient-text">{stat.value}</div>
-              <div className="mt-1 text-sm text-muted">{stat.label}</div>
+              <h3 className="text-lg font-semibold text-accent">{item.title}</h3>
+              <p className="mt-1 text-sm text-muted">{item.description}</p>
             </div>
           ))}
         </motion.div>

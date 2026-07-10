@@ -28,10 +28,10 @@ export default function Skills() {
         transition={{ duration: 0.6 }}
         className="mb-12 text-center"
       >
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">
+        <span className="text-sm font-semibold uppercase tracking-widest text-accent">
           Skills &amp; Tools
-        </h2>
-        <p className="mt-4 text-2xl font-semibold sm:text-3xl">The stack I build with</p>
+        </span>
+        <h2 className="mt-4 text-2xl font-semibold sm:text-3xl">The stack I build with</h2>
       </motion.div>
 
       <div className="flex flex-wrap justify-center gap-3">

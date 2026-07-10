@@ -64,22 +64,36 @@ export default function Contact() {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.6 }}
       >
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">Contact</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-2xl font-semibold sm:text-3xl">
-          Got an idea you want to automate? Let&apos;s build it together.
-        </p>
+        <span className="text-sm font-semibold uppercase tracking-widest text-accent">
+          Contact
+        </span>
+        <h2 className="mx-auto mt-4 max-w-2xl text-2xl font-semibold sm:text-3xl">
+          Have a process you want to automate?
+        </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted">
-          I&apos;m currently available for freelance projects and collaborations. Reach out and
-          let&apos;s talk about how AI &amp; automation can save you time.
+          I&apos;m available for freelance projects. Email me or message me on WhatsApp —
+          tell me what you&apos;re doing manually today, and I&apos;ll tell you whether it can
+          be automated.
         </p>
 
-        <a
-          href="mailto:tolu5776@gmail.com"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-transform hover:scale-105"
-        >
-          <Mail size={16} />
-          tolu5776@gmail.com
-        </a>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="mailto:tolu5776@gmail.com"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent/90"
+          >
+            <Mail size={16} />
+            tolu5776@gmail.com
+          </a>
+          <a
+            href="https://wa.me/2348025948146"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+          >
+            <WhatsAppIcon size={16} />
+            Message me on WhatsApp
+          </a>
+        </div>
 
         <div className="mt-8 flex justify-center gap-6">
           {socials.map((social) => (

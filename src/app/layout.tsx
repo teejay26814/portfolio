@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,10 +13,47 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://tolulope-fatoyinbo-portfolio.netlify.app";
+const title = "Tolulope Fatoyinbo | AI & Automation Developer";
+const description =
+  "I build AI agents, voice assistants, and workflow automations for small businesses — systems that answer customers, book appointments, qualify leads, and follow up on their own.";
+
 export const metadata: Metadata = {
-  title: "Fatoyinbo Tolulope Joseph | AI & Automation Developer",
-  description:
-    "AI & automation developer building intelligent agents, workflows, and no-code/AI-powered tools.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    title,
+    description,
+    siteName: "Tolulope Fatoyinbo",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    creator: "@tea_jayy",
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Tolulope Fatoyinbo",
+  jobTitle: "AI & Automation Developer",
+  url: siteUrl,
+  email: "mailto:tolu5776@gmail.com",
+  image: `${siteUrl}/headshot.jpg`,
+  sameAs: [
+    "https://www.linkedin.com/in/tolulope-fatoyinbo",
+    "https://x.com/tea_jayy",
+    "https://www.instagram.com/teea_jayy",
+    "https://github.com/teejay26814",
+  ],
 };
 
 export default function RootLayout({
@@ -29,7 +67,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );
