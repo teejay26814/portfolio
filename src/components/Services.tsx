@@ -54,7 +54,7 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="group rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent/50"
+            className="group rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5"
           >
             <div className="mb-4 inline-flex rounded-xl border border-border bg-background p-3 text-accent">
               <service.icon size={22} />

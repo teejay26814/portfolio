@@ -4,68 +4,121 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 
+const featured = {
+  title: "Plumbing Co — AI Customer Support Operation",
+  problem:
+    "After-hours enquiries went unanswered, and bookings, quotes, and emergencies all funnelled through one overloaded inbox.",
+  solution:
+    "One AI assistant behind both website chat and Telegram. It quotes services and prices from a Pinecone knowledge base, books appointments against live Google Calendar availability, saves every lead to Airtable — and messages about gas leaks or burst pipes skip the queue with instant Gmail and Telegram alerts.",
+  result:
+    "Enquiries are answered and booked at any hour, and the knowledge base re-syncs itself from Google Drive every night.",
+  tags: ["n8n", "Claude (OpenRouter)", "Pinecone", "Google Calendar", "Airtable", "Telegram"],
+  image: "/projects/plumbing-co/plumbing-co-telegram-chat.png",
+  imageAlt: "The assistant quoting drainage services and prices in a live Telegram chat",
+  link: "https://www.loom.com/share/163727ff41794a7f81e0797f518ea7ec",
+};
+
 const projects = [
-  {
-    title: "Plumbing Co — AI Customer Support Operation",
-    problem:
-      "A plumbing business was losing after-hours enquiries and handling bookings, quotes, and emergencies through one overloaded inbox.",
-    solution:
-      "I built a single AI assistant behind both the website chat and Telegram. It answers from a Pinecone knowledge base of services, pricing, and policies, books appointments against live Google Calendar availability, and saves every lead to Airtable. Messages mentioning gas leaks or burst pipes skip the queue and trigger immediate Gmail and Telegram alerts.",
-    result:
-      "Enquiries get answered and booked at any hour, and the knowledge base re-syncs itself from Google Drive every night — three coordinated n8n workflows, no manual upkeep.",
-    tags: ["n8n", "Claude (OpenRouter)", "Pinecone", "Google Calendar", "Airtable", "Telegram"],
-    image: "/projects/plumbing-co/plumbing-co-n8n-workflow.jpg",
-    link: "https://www.loom.com/share/163727ff41794a7f81e0797f518ea7ec",
-  },
   {
     title: "CareBridge Africa — AI Health Triage Bot",
     problem:
-      "People often can't tell whether symptoms need a hospital visit, and many prefer sending a voice note to typing.",
+      "People often can't tell whether symptoms need a hospital visit — and many prefer sending a voice note to typing.",
     solution:
-      "I built a Telegram bot that takes symptoms by text or voice (transcribed with Groq Whisper), pulls the patient's visit history from Airtable for context, and classifies urgency as EMERGENCY, URGENT, or NON-URGENT with safe general advice. It also finds nearby hospitals via Google Places.",
+      "A Telegram bot that takes symptoms by text or voice, checks the patient's visit history, classifies urgency with safe advice, and lists nearby hospitals.",
     result:
-      "Open cases get automatic daily check-ins (better / same / worse), the team receives a weekly email report, and any workflow failure alerts me on Telegram and Gmail within minutes.",
+      "Open cases get automatic daily check-ins, and the team gets a weekly email report.",
     tags: ["n8n", "Telegram", "OpenRouter", "Groq Whisper", "Airtable", "Serper.dev"],
-    image: "/projects/carebridge/carebridge-n8n-overview.jpg",
+    image: "/projects/carebridge/carebridge-triage-chat.jpg",
+    imageAlt: "The bot sending an emergency alert and a list of nearby hospitals on Telegram",
     link: "https://www.loom.com/share/e19a0e0ffc904da5954b56172a6aafe7",
   },
   {
     title: "AI CRM — Lead Capture & Qualification",
-    problem:
-      "Inbound leads were sitting unanswered for hours, and nobody was following up with the ones that went quiet.",
+    problem: "Inbound leads sat unanswered for hours, and quiet ones were forgotten.",
     solution:
-      "I built an n8n pipeline that captures leads from Telegram, has an AI agent qualify each one on arrival, and pings a sales rep the moment a hot lead comes in. Unresponsive leads get a context-aware follow-up message every 6 hours instead of being forgotten.",
+      "An AI agent qualifies every Telegram lead on arrival, pings a sales rep the moment one is hot, and follows up with unresponsive leads every 6 hours.",
     result:
-      "Every lead is scored, tracked in Airtable, and followed up automatically, with daily and weekly pipeline reports emailed to the team.",
+      "Every lead is scored, tracked in Airtable, and reported to the team daily and weekly.",
     tags: ["n8n", "Telegram", "OpenRouter", "AI Agent", "Airtable", "Gmail"],
-    image: "/projects/ai-crm/ai-crm-workflow.jpg",
+    image: "/projects/ai-crm/ai-crm-qualification-workflow.jpg",
+    imageAlt: "The qualification workflow: AI agent scoring a lead and alerting the sales rep",
     link: "https://www.loom.com/share/d9c75bac77d143eb814f3f84e9ac5754",
   },
   {
     title: "Mama Tee's Kitchen — Voice AI Ordering Agent",
-    problem:
-      "A Nigerian restaurant was missing orders whenever staff were too busy to pick up the phone.",
+    problem: "The restaurant missed orders whenever staff were too busy to pick up the phone.",
     solution:
-      "I set up a VAPI voice agent that answers every inbound call, trained on the full menu, prices, opening hours, delivery zones, and payment methods. After each call, an n8n workflow parses the outcome and routes it into the right Airtable table — orders, reservations, or callback requests — with the customer's details and timestamp.",
+      "A VAPI voice agent answers every call — trained on the menu, prices, and delivery zones — and n8n routes each outcome into Airtable as an order, reservation, or callback.",
     result:
-      "Calls get answered even during the lunch rush, and every order lands in Airtable without anyone taking notes.",
+      "Calls get answered even during the lunch rush, and every order is logged without note-taking.",
     tags: ["VAPI", "n8n", "Airtable", "GPT-4.1", "Deepgram", "Webhooks"],
-    image: "/projects/mama-tees-kitchen/mama-tees-kitchen-n8n-workflow.jpg",
+    image: "/projects/mama-tees-kitchen/mama-tees-orders-airtable.jpg",
+    imageAlt: "Airtable orders table filling up with phone orders logged by the voice agent",
     link: "https://www.loom.com/share/ea30fe4186154e5bb8aff2af29feab72",
   },
   {
     title: "Gym Subscription Renewal Automation",
-    problem:
-      "Gym staff were tracking membership expiry dates by hand and members were lapsing without ever getting a reminder.",
+    problem: "Staff tracked membership expiry dates by hand, and members lapsed without a reminder.",
     solution:
-      "I built an n8n workflow that onboards new members via webhook into Airtable (details and profile photo included), then runs a daily check that sends renewal reminders and keeps each member's status current: active, expiring soon, or expired.",
-    result:
-      "Members get reminded before they lapse and a confirmation email when they renew — staff no longer track any of it manually.",
+      "An n8n workflow onboards new members into Airtable, then runs a daily check that sends renewal reminders and keeps every member's status current.",
+    result: "Members get reminded before they lapse and a confirmation email when they renew.",
     tags: ["n8n", "Airtable", "Gmail", "WhatsApp"],
-    image: "/projects/gym-renewal-n8n-workflow.png",
+    image: "/projects/gym-renewal-confirmation-email.png",
+    imageAlt: "The automated membership renewal confirmation email",
     link: "https://www.loom.com/share/8a2d52b69c954d5e8025cdb761382e59",
   },
 ];
+
+function CaseStudy({
+  problem,
+  solution,
+  result,
+}: {
+  problem: string;
+  solution: string;
+  result: string;
+}) {
+  return (
+    <div className="mt-3 space-y-2 text-sm text-muted">
+      <p>
+        <span className="font-medium text-foreground">The problem: </span>
+        {problem}
+      </p>
+      <p>
+        <span className="font-medium text-foreground">What I built: </span>
+        {solution}
+      </p>
+      <p>
+        <span className="font-medium text-foreground">The result: </span>
+        {result}
+      </p>
+    </div>
+  );
+}
+
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <div className="mt-4 flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <span key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted">
+          {tag}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function WatchDemo() {
+  return (
+    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">
+      <Play size={14} className="fill-current" />
+      Watch the demo
+    </span>
+  );
+}
+
+const cardHover =
+  "transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5";
 
 export default function Projects() {
   return (
@@ -83,6 +136,40 @@ export default function Projects() {
         <h2 className="mt-4 text-2xl font-semibold sm:text-3xl">Selected work</h2>
       </motion.div>
 
+      <motion.a
+        href={featured.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
+        className={`group mb-6 grid overflow-hidden rounded-2xl border border-border bg-surface md:grid-cols-2 ${cardHover}`}
+      >
+        <div className="relative min-h-64 w-full overflow-hidden border-b border-border bg-surface md:border-b-0 md:border-r">
+          <Image
+            src={featured.image}
+            alt={featured.imageAlt}
+            fill
+            sizes="(max-width: 768px) 100vw, 576px"
+            className="object-cover object-left-top transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </div>
+        <div className="flex flex-col p-6 sm:p-8">
+          <span className="mb-3 inline-flex w-fit rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
+            Featured project
+          </span>
+          <h3 className="text-xl font-semibold">{featured.title}</h3>
+          <CaseStudy
+            problem={featured.problem}
+            solution={featured.solution}
+            result={featured.result}
+          />
+          <Tags tags={featured.tags} />
+          <WatchDemo />
+        </div>
+      </motion.a>
+
       <div className="grid gap-6 sm:grid-cols-2">
         {projects.map((project, i) => (
           <motion.a
@@ -94,12 +181,12 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-accent/50"
+            className={`group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface ${cardHover}`}
           >
             <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-surface">
               <Image
                 src={project.image}
-                alt={`${project.title} — workflow overview`}
+                alt={project.imageAlt}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1152px) 50vw, 550px"
                 className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
@@ -107,34 +194,15 @@ export default function Projects() {
             </div>
             <div className="flex flex-1 flex-col p-6">
               <h3 className="text-lg font-semibold">{project.title}</h3>
-              <div className="mt-3 space-y-2 text-sm text-muted">
-                <p>
-                  <span className="font-medium text-foreground">The problem: </span>
-                  {project.problem}
-                </p>
-                <p>
-                  <span className="font-medium text-foreground">What I built: </span>
-                  {project.solution}
-                </p>
-                <p>
-                  <span className="font-medium text-foreground">The result: </span>
-                  {project.result}
-                </p>
+              <CaseStudy
+                problem={project.problem}
+                solution={project.solution}
+                result={project.result}
+              />
+              <div className="mt-auto">
+                <Tags tags={project.tags} />
+                <WatchDemo />
               </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-border px-3 py-1 text-xs text-muted"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">
-                <Play size={14} className="fill-current" />
-                Watch the demo
-              </span>
             </div>
           </motion.a>
         ))}

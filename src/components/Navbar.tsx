@@ -14,11 +14,31 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (window.scrollY < 200) setActive("");
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = links
+      .map((link) => document.getElementById(link.href.slice(1)))
+      .filter((el): el is HTMLElement => el !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -39,13 +59,22 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#home" className="text-lg font-semibold tracking-tight" onClick={() => setMenuOpen(false)}>
+        <a
+          href="#home"
+          className="text-lg font-semibold tracking-tight"
+          onClick={() => setMenuOpen(false)}
+        >
           Tolulope <span className="text-accent">Fatoyinbo</span>
         </a>
-        <ul className="hidden gap-8 text-sm text-muted md:flex">
+        <ul className="hidden gap-8 text-sm md:flex">
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="transition-colors hover:text-foreground">
+              <a
+                href={link.href}
+                className={`transition-colors hover:text-foreground ${
+                  active === link.href ? "font-medium text-accent" : "text-muted"
+                }`}
+              >
                 {link.label}
               </a>
             </li>
@@ -77,7 +106,9 @@ export default function Navbar() {
               <a
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="block py-3 text-sm text-muted transition-colors hover:text-foreground"
+                className={`block py-3 text-sm transition-colors hover:text-foreground ${
+                  active === link.href ? "font-medium text-accent" : "text-muted"
+                }`}
               >
                 {link.label}
               </a>

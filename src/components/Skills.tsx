@@ -2,20 +2,26 @@
 
 import { motion } from "framer-motion";
 
-const skills = [
-  "n8n",
-  "Make (Integromat)",
-  "Zapier",
-  "OpenAI API",
-  "Claude / Anthropic API",
-  "Airtable",
-  "Notion API",
-  "Webhooks & APIs",
-  "Voiceflow",
-  "Vapi",
-  "Bubble",
-  "Vector Databases",
-  "Prompt Engineering",
+const groups = [
+  {
+    label: "Automation platforms",
+    skills: ["n8n", "Make (Integromat)", "Zapier", "Bubble"],
+  },
+  {
+    label: "AI & agents",
+    skills: [
+      "OpenAI API",
+      "Claude / Anthropic API",
+      "Prompt Engineering",
+      "Vector Databases",
+      "Voiceflow",
+      "Vapi",
+    ],
+  },
+  {
+    label: "Data & integrations",
+    skills: ["Airtable", "Notion API", "Webhooks & APIs"],
+  },
 ];
 
 export default function Skills() {
@@ -34,18 +40,30 @@ export default function Skills() {
         <h2 className="mt-4 text-2xl font-semibold sm:text-3xl">The stack I build with</h2>
       </motion.div>
 
-      <div className="flex flex-wrap justify-center gap-3">
-        {skills.map((skill, i) => (
-          <motion.span
-            key={skill}
+      <div className="mx-auto max-w-3xl space-y-8">
+        {groups.map((group, gi) => (
+          <motion.div
+            key={group.label}
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.4, delay: i * 0.04 }}
-            className="rounded-full border border-border bg-surface px-4 py-2 text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
+            transition={{ duration: 0.5, delay: gi * 0.08 }}
+            className="flex flex-col items-center gap-3 sm:flex-row sm:items-baseline sm:gap-6"
           >
-            {skill}
-          </motion.span>
+            <h3 className="w-44 shrink-0 text-center text-sm font-semibold text-foreground sm:text-right">
+              {group.label}
+            </h3>
+            <div className="flex flex-wrap justify-center gap-3 sm:justify-start">
+              {group.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="rounded-full border border-border bg-surface px-4 py-2 text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </motion.div>
         ))}
       </div>
     </section>
