@@ -15,16 +15,18 @@ const groups = [
     skills: [
       "OpenAI API",
       "Claude / Anthropic API",
+      "Claude Code",
       "Prompt Engineering",
       "Vector Databases",
       "Voiceflow",
       "Vapi",
+      "Retell AI",
     ],
   },
   {
     icon: Database,
     label: "Data & integrations",
-    skills: ["Airtable", "Notion API", "Webhooks & APIs"],
+    skills: ["Airtable", "Supabase", "Notion API", "Webhooks & APIs"],
   },
 ];
 
