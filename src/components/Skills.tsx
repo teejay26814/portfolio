@@ -1,13 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Workflow, Sparkles, Database } from "lucide-react";
 
 const groups = [
   {
+    icon: Workflow,
     label: "Automation platforms",
     skills: ["n8n", "Make (Integromat)", "Zapier", "Bubble"],
   },
   {
+    icon: Sparkles,
     label: "AI & agents",
     skills: [
       "OpenAI API",
@@ -19,6 +22,7 @@ const groups = [
     ],
   },
   {
+    icon: Database,
     label: "Data & integrations",
     skills: ["Airtable", "Notion API", "Webhooks & APIs"],
   },
@@ -40,24 +44,27 @@ export default function Skills() {
         <h2 className="mt-4 text-2xl font-semibold sm:text-3xl">The stack I build with</h2>
       </motion.div>
 
-      <div className="mx-auto max-w-3xl space-y-8">
+      <div className="grid gap-6 md:grid-cols-3">
         {groups.map((group, gi) => (
           <motion.div
             key={group.label}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: gi * 0.08 }}
-            className="flex flex-col items-center gap-3 sm:flex-row sm:items-baseline sm:gap-6"
+            className="rounded-2xl border border-border bg-surface p-6"
           >
-            <h3 className="w-44 shrink-0 text-center text-sm font-semibold text-foreground sm:text-right">
-              {group.label}
-            </h3>
-            <div className="flex flex-wrap justify-center gap-3 sm:justify-start">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="rounded-xl border border-border bg-background p-2.5 text-accent">
+                <group.icon size={20} />
+              </div>
+              <h3 className="font-semibold">{group.label}</h3>
+            </div>
+            <div className="flex flex-wrap gap-2">
               {group.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full border border-border bg-surface px-4 py-2 text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
+                  className="rounded-full border border-border bg-background px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
                 >
                   {skill}
                 </span>

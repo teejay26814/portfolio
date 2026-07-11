@@ -13,8 +13,8 @@ const featured = {
   result:
     "Enquiries are answered and booked at any hour, and the knowledge base re-syncs itself from Google Drive every night.",
   tags: ["n8n", "Claude (OpenRouter)", "Pinecone", "Google Calendar", "Airtable", "Telegram"],
-  image: "/projects/plumbing-co/plumbing-co-telegram-chat.png",
-  imageAlt: "The assistant quoting drainage services and prices in a live Telegram chat",
+  image: "/projects/plumbing-co/plumbing-co-n8n-workflow.jpg",
+  imageAlt: "The n8n workflow powering the plumbing support assistant",
   link: "https://www.loom.com/share/163727ff41794a7f81e0797f518ea7ec",
 };
 
@@ -28,8 +28,8 @@ const projects = [
     result:
       "Open cases get automatic daily check-ins, and the team gets a weekly email report.",
     tags: ["n8n", "Telegram", "OpenRouter", "Groq Whisper", "Airtable", "Serper.dev"],
-    image: "/projects/carebridge/carebridge-triage-chat.jpg",
-    imageAlt: "The bot sending an emergency alert and a list of nearby hospitals on Telegram",
+    image: "/projects/carebridge/carebridge-n8n-overview.jpg",
+    imageAlt: "The n8n workflow behind the CareBridge triage bot",
     link: "https://www.loom.com/share/e19a0e0ffc904da5954b56172a6aafe7",
   },
   {
@@ -40,8 +40,8 @@ const projects = [
     result:
       "Every lead is scored, tracked in Airtable, and reported to the team daily and weekly.",
     tags: ["n8n", "Telegram", "OpenRouter", "AI Agent", "Airtable", "Gmail"],
-    image: "/projects/ai-crm/ai-crm-qualification-workflow.jpg",
-    imageAlt: "The qualification workflow: AI agent scoring a lead and alerting the sales rep",
+    image: "/projects/ai-crm/ai-crm-workflow.jpg",
+    imageAlt: "The n8n workflow powering the AI CRM",
     link: "https://www.loom.com/share/d9c75bac77d143eb814f3f84e9ac5754",
   },
   {
@@ -52,8 +52,8 @@ const projects = [
     result:
       "Calls get answered even during the lunch rush, and every order is logged without note-taking.",
     tags: ["VAPI", "n8n", "Airtable", "GPT-4.1", "Deepgram", "Webhooks"],
-    image: "/projects/mama-tees-kitchen/mama-tees-orders-airtable.jpg",
-    imageAlt: "Airtable orders table filling up with phone orders logged by the voice agent",
+    image: "/projects/mama-tees-kitchen/mama-tees-kitchen-n8n-workflow.jpg",
+    imageAlt: "The n8n workflow routing voice orders into Airtable",
     link: "https://www.loom.com/share/ea30fe4186154e5bb8aff2af29feab72",
   },
   {
@@ -63,8 +63,8 @@ const projects = [
       "An n8n workflow onboards new members into Airtable, then runs a daily check that sends renewal reminders and keeps every member's status current.",
     result: "Members get reminded before they lapse and a confirmation email when they renew.",
     tags: ["n8n", "Airtable", "Gmail", "WhatsApp"],
-    image: "/projects/gym-renewal-confirmation-email.png",
-    imageAlt: "The automated membership renewal confirmation email",
+    image: "/projects/gym-renewal-n8n-workflow.png",
+    imageAlt: "The n8n workflow handling gym membership renewals",
     link: "https://www.loom.com/share/8a2d52b69c954d5e8025cdb761382e59",
   },
 ];
@@ -152,7 +152,7 @@ export default function Projects() {
             alt={featured.imageAlt}
             fill
             sizes="(max-width: 768px) 100vw, 576px"
-            className="object-cover object-left-top transition-transform duration-300 group-hover:scale-[1.02]"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
         </div>
         <div className="flex flex-col p-6 sm:p-8">
