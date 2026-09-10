@@ -5,20 +5,33 @@ import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 
 const featured = {
-  title: "Plumbing Co — AI Customer Support Operation",
+  title: "BrightSmile Dental — WhatsApp Lead to Booking Suite",
   problem:
-    "After-hours enquiries went unanswered, and bookings, quotes, and emergencies all funnelled through one overloaded inbox.",
+    "A two-branch dental clinic paid for high-value implant and Invisalign leads, but WhatsApp enquiries sat unanswered for hours, booking meant manual back-and-forth across two locations and four dentists, and 1,200 patient records sat dormant with no recall system.",
   solution:
-    "One AI assistant behind both website chat and Telegram. It quotes services and prices from a Pinecone knowledge base, books appointments against live Google Calendar availability, saves every lead to Airtable — and messages about gas leaks or burst pipes skip the queue with instant Gmail and Telegram alerts.",
+    "An AI agent on WhatsApp (Twilio, Claude via OpenRouter) reads each conversation, qualifies the procedure and urgency, checks live Airtable availability, and books the right dentist at the right branch — backed by automated day-before reminders and a weekly campaign that reaches out to dormant patients.",
   result:
-    "Enquiries are answered and booked at any hour, and the knowledge base re-syncs itself from Google Drive every night.",
-  tags: ["n8n", "Claude (OpenRouter)", "Pinecone", "Google Calendar", "Airtable", "Telegram"],
-  image: "/projects/plumbing-co/plumbing-co-n8n-workflow.jpg",
-  imageAlt: "The n8n workflow powering the plumbing support assistant",
-  link: "https://www.loom.com/share/163727ff41794a7f81e0797f518ea7ec",
+    "Every lead gets an instant, correctly-routed reply instead of a multi-hour wait, no-show-prone appointments get a reminder before they're missed, and the dormant patient list becomes an active recall channel.",
+  tags: ["n8n", "WhatsApp (Twilio)", "Claude (OpenRouter)", "Airtable", "AI Agent", "Telegram"],
+  image: "/projects/brightsmile-dental/brightsmile-n8n-workflow.png",
+  imageAlt: "The n8n workflow behind the BrightSmile Dental WhatsApp booking suite",
+  link: "https://youtu.be/tF9ZOYHYQuA?si=vMxTQ1R9HcH3UO5w",
 };
 
 const projects = [
+  {
+    title: "Plumbing Co — AI Customer Support Operation",
+    problem:
+      "After-hours enquiries went unanswered, and bookings, quotes, and emergencies all funnelled through one overloaded inbox.",
+    solution:
+      "One AI assistant behind both website chat and Telegram. It quotes services and prices from a Pinecone knowledge base, books appointments against live Google Calendar availability, saves every lead to Airtable — and messages about gas leaks or burst pipes skip the queue with instant Gmail and Telegram alerts.",
+    result:
+      "Enquiries are answered and booked at any hour, and the knowledge base re-syncs itself from Google Drive every night.",
+    tags: ["n8n", "Claude (OpenRouter)", "Pinecone", "Google Calendar", "Airtable", "Telegram"],
+    image: "/projects/plumbing-co/plumbing-co-n8n-workflow.jpg",
+    imageAlt: "The n8n workflow powering the plumbing support assistant",
+    link: "https://www.loom.com/share/163727ff41794a7f81e0797f518ea7ec",
+  },
   {
     title: "CareBridge Africa — AI Health Triage Bot",
     problem:
