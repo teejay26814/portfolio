@@ -164,6 +164,7 @@ export default function Projects() {
             src={featured.image}
             alt={featured.imageAlt}
             fill
+            quality={95}
             sizes="(max-width: 768px) 100vw, 576px"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
@@ -201,6 +202,7 @@ export default function Projects() {
                 src={project.image}
                 alt={project.imageAlt}
                 fill
+                quality={95}
                 sizes="(max-width: 640px) 100vw, (max-width: 1152px) 50vw, 550px"
                 className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
               />
