@@ -21,12 +21,12 @@ export default function SectionHeading({
       transition={{ duration: 0.5 }}
       className="mb-12 max-w-2xl"
     >
-      <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted">
-        <span className="text-accent-2">{number}</span>
+      <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-accent">
+        <span className="text-muted">{number}</span>
         <span className="h-px w-8 bg-border" />
         {eyebrow}
       </p>
-      <h2 className="mt-4 font-serif text-4xl leading-[1.1] sm:text-5xl">{title}</h2>
+      <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{title}</h2>
       {subtitle && <p className="mt-4 max-w-xl text-muted">{subtitle}</p>}
     </motion.div>
   );

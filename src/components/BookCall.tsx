@@ -22,12 +22,12 @@ export default function BookCall() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
         >
-          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted">
-            <span className="text-accent-2">05</span>
+          <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-accent">
+            <span className="text-muted">05</span>
             <span className="h-px w-8 bg-border" />
             Book a call
           </p>
-          <h2 className="mt-4 font-serif text-4xl leading-[1.1] sm:text-5xl">
+          <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
             30 minutes, free. Pick a time below.
           </h2>
           <p className="mt-4 text-muted">
@@ -41,7 +41,7 @@ export default function BookCall() {
                 key={point}
                 className="grid grid-cols-[2rem_1fr] border-b border-border py-4 text-sm"
               >
-                <span className="font-mono text-xs text-accent-2">0{i + 1}</span>
+                <span className="text-sm font-semibold text-accent">0{i + 1}</span>
                 <span>{point}</span>
               </li>
             ))}

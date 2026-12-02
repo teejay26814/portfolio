@@ -29,7 +29,7 @@ export default function Hero() {
               priority
               className="h-14 w-14 rounded-full object-cover md:hidden"
             />
-            <p className="font-mono text-xs uppercase tracking-widest text-muted">
+            <p className="text-sm font-semibold uppercase tracking-widest text-accent">
               Tolulope Fatoyinbo
               <br className="md:hidden" />
               <span className="hidden md:inline"> · </span>
@@ -37,9 +37,9 @@ export default function Hero() {
             </p>
           </div>
 
-          <h1 className="mt-6 font-serif text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
             I build AI assistants and automations for{" "}
-            <em className="text-accent">small businesses.</em>
+            <span className="text-accent">small businesses.</span>
           </h1>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -77,7 +77,7 @@ export default function Hero() {
             priority
             className="aspect-[4/5] w-full rounded-md object-cover"
           />
-          <figcaption className="mt-3 flex justify-between font-mono text-xs text-muted">
+          <figcaption className="mt-3 flex justify-between text-xs text-muted">
             <span>Tolulope Fatoyinbo</span>
             <span>Available for projects</span>
           </figcaption>

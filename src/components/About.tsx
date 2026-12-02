@@ -58,7 +58,7 @@ export default function About() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className="grid grid-cols-[2rem_1fr] border-b border-border py-5"
             >
-              <span className="font-mono text-xs text-accent-2">0{i + 1}</span>
+              <span className="text-sm font-semibold text-accent">0{i + 1}</span>
               <div>
                 <h3 className="font-medium">{item.title}</h3>
                 <p className="mt-1 text-sm text-muted">{item.description}</p>

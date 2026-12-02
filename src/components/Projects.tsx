@@ -111,7 +111,7 @@ function CaseStudy({
 
 function Tags({ tags }: { tags: string[] }) {
   return (
-    <p className="mt-5 font-mono text-xs leading-relaxed text-muted">{tags.join(" · ")}</p>
+    <p className="mt-5 text-xs leading-relaxed text-muted">{tags.join(" · ")}</p>
   );
 }
 
@@ -155,8 +155,8 @@ export default function Projects() {
           />
         </div>
         <div className="flex flex-col">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent-2">Featured</p>
-          <h3 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">{featured.title}</h3>
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent">Featured</p>
+          <h3 className="mt-3 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">{featured.title}</h3>
           <CaseStudy
             problem={featured.problem}
             solution={featured.solution}
@@ -190,7 +190,7 @@ export default function Projects() {
                 className="object-cover object-top transition-opacity duration-300 group-hover:opacity-90"
               />
             </div>
-            <h3 className="mt-5 font-serif text-2xl leading-tight">{project.title}</h3>
+            <h3 className="mt-5 text-xl font-semibold leading-snug">{project.title}</h3>
             <CaseStudy
               problem={project.problem}
               solution={project.solution}

@@ -62,10 +62,10 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-6">
         <a
           href="#home"
-          className="font-serif text-2xl leading-none"
+          className="text-lg font-semibold tracking-tight"
           onClick={() => setMenuOpen(false)}
         >
-          Tolulope<span className="text-accent-2">.</span>
+          Tolulope <span className="text-accent">Fatoyinbo</span>
         </a>
 
         <ul className="hidden items-center gap-7 text-sm md:flex">

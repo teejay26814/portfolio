@@ -41,7 +41,7 @@ export default function Skills() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: gi * 0.08 }}
           >
-            <h3 className="border-b border-foreground pb-3 font-mono text-xs uppercase tracking-widest">
+            <h3 className="border-b border-foreground pb-3 text-sm font-semibold uppercase tracking-widest">
               {group.label}
             </h3>
             <ul>

@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f2ec;
-  --foreground: #1a1815;
-  --accent: #1f5a43;
-  --accent-2: #b9612a;
-  --muted: #6b655b;
-  --border: rgba(26, 24, 21, 0.13);
-  --surface: #fbfaf7;
+  --background: #f7f9fc;
+  --foreground: #0f1b3d;
+  --accent: #1d4ed8;
+  --accent-2: #38bdf8;
+  --muted: #64748b;
+  --border: rgba(15, 27, 61, 0.1);
+  --surface: #ffffff;
 }
 
 @theme inline {
@@ -20,7 +20,6 @@
   --color-surface: var(--surface);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-instrument-serif);
 }
 
 html {

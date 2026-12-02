@@ -82,12 +82,12 @@ export default function Contact() {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.5 }}
       >
-        <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted">
-          <span className="text-accent-2">06</span>
+        <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-accent">
+          <span className="text-muted">06</span>
           <span className="h-px w-8 bg-border" />
           Contact
         </p>
-        <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-[1.1] sm:text-6xl">
+        <h2 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
           Got something you&apos;re tired of doing by hand?
         </h2>
         <p className="mt-5 max-w-xl text-lg text-muted">

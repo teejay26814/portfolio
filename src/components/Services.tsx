@@ -49,7 +49,7 @@ export default function Services() {
                 i % 2 === 0 ? "sm:border-r sm:pl-0" : "sm:pr-0"
               }`}
             >
-              <h3 className="font-serif text-3xl">{service.title}</h3>
+              <h3 className="text-xl font-semibold">{service.title}</h3>
               <p className="mt-3 leading-relaxed text-muted">{service.description}</p>
             </motion.div>
           ))}

@@ -30,7 +30,7 @@ Content is data-driven inline within each component, not pulled from a CMS or ex
 - `Skills.tsx`, `Services.tsx`, `Contact.tsx` (socials list) follow the same pattern — edit the local array/object, not a config file.
 - Shared section headings use `SectionHeading.tsx` (numbered eyebrow + serif title); every booking CTA uses `BookCallButton.tsx`.
 
-Styling is Tailwind CSS v4 using the `@theme inline` mechanism in `src/app/globals.css`, which maps CSS custom properties (`--background`, `--foreground`, `--accent`, `--accent-2`, `--muted`, `--border`, `--surface`) to Tailwind color tokens (`bg-background`, `text-accent`, `border-border`, etc.). The site uses a light, editorial look (warm paper background, green accent, Instrument Serif headings via `font-serif`). Keep it plain: no gradients, glows or em-dash-heavy copy. Change the site's color palette by editing the `:root` custom properties in `globals.css`, not by hardcoding hex values in components.
+Styling is Tailwind CSS v4 using the `@theme inline` mechanism in `src/app/globals.css`, which maps CSS custom properties (`--background`, `--foreground`, `--accent`, `--accent-2`, `--muted`, `--border`, `--surface`) to Tailwind color tokens (`bg-background`, `text-accent`, `border-border`, etc.). Keep the owner's palette (light background, navy text, blue accent) and the Geist font; don't introduce new colors or fonts. Keep the design plain: no gradients, glows or em-dash-heavy copy. Change the site's color palette by editing the `:root` custom properties in `globals.css`, not by hardcoding hex values in components.
 
 Animations use `framer-motion` (`motion.div`/`motion.a` with `initial`/`whileInView`/`viewport` props) — this is the established pattern for any new section entering the viewport.
 
