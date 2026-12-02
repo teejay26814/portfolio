@@ -1,69 +1,59 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Bot, Workflow, MessageSquare, Cog } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 const services = [
   {
-    icon: Workflow,
-    title: "Workflow Automation",
+    title: "Workflow automation",
     description:
-      "I connect the apps you already use — Airtable, Gmail, Google Calendar, WhatsApp — with n8n, Make, or Zapier, so data moves between them without anyone copying and pasting.",
+      "I connect the apps you already use, like Airtable, Gmail, Google Calendar and WhatsApp, using n8n, Make or Zapier. Data moves between them without anyone copying it across.",
   },
   {
-    icon: Bot,
-    title: "AI Agent Development",
+    title: "AI agents",
     description:
-      "Agents built on GPT and Claude that do real work: qualify a lead, look up an answer in your knowledge base, book an appointment, or escalate to a human when needed.",
+      "Agents on GPT or Claude that do actual work. They qualify a lead, look up an answer in your documents, book an appointment, or hand over to a person when they should.",
   },
   {
-    icon: MessageSquare,
-    title: "Chatbot & Voice Assistants",
+    title: "Chatbots and voice assistants",
     description:
-      "Chatbots for your website, WhatsApp, or Telegram, and voice agents that answer your phone line — handling support, orders, and bookings when you can't.",
+      "Chat for your website, WhatsApp or Telegram, and voice agents that pick up your phone line. They handle support, orders and bookings when you can't.",
   },
   {
-    icon: Cog,
-    title: "Custom AI Tools",
+    title: "Custom internal tools",
     description:
-      "Internal tools built around your specific process — triage systems, report generators, data pipelines — rather than off-the-shelf software you have to adapt to.",
+      "Triage systems, report generators and data pipelines built around how your business already works, instead of software you have to bend yourself around.",
   },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="relative mx-auto max-w-6xl px-6 py-24 sm:py-28">
-      <SectionHeading
-        eyebrow="Services"
-        title="What I can build for you"
-        subtitle="Pick the bottleneck that costs you the most time. I'll design the system, build it, and hand it over with monitoring switched on."
-      />
+    <section id="services" className="border-y border-border bg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+        <SectionHeading
+          number="02"
+          eyebrow="Services"
+          title="What I can build for you"
+          subtitle="Start with whatever eats the most of your week. I design it, build it, and hand it over with monitoring already switched on."
+        />
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        {services.map((service, i) => (
-          <motion.div
-            key={service.title}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="group relative overflow-hidden rounded-2xl border border-border bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10"
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent/0 blur-3xl transition-colors duration-500 group-hover:bg-accent/20"
-            />
-            <div className="flex items-start justify-between">
-              <div className="inline-flex rounded-xl bg-accent/10 p-3 text-accent ring-1 ring-accent/20">
-                <service.icon size={22} />
-              </div>
-              <span className="font-mono text-xs text-muted/60">0{i + 1}</span>
-            </div>
-            <h3 className="mt-5 text-lg font-semibold">{service.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
-          </motion.div>
-        ))}
+        <div className="grid border-t border-border sm:grid-cols-2">
+          {services.map((service, i) => (
+            <motion.div
+              key={service.title}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
+              className={`border-b border-border py-8 sm:px-8 ${
+                i % 2 === 0 ? "sm:border-r sm:pl-0" : "sm:pr-0"
+              }`}
+            >
+              <h3 className="font-serif text-3xl">{service.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{service.description}</p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

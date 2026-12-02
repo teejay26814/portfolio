@@ -74,15 +74,15 @@ const track = [...logos, ...logos];
 
 export default function LogoTicker() {
   return (
-    <section aria-label="Tools and platforms I build with" className="border-y border-border bg-surface/60 py-10">
+    <section aria-label="Tools and platforms I build with" className="border-b border-border py-8">
       <motion.p
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 0.5 }}
-        className="mb-6 text-center text-xs font-semibold uppercase tracking-widest text-muted"
+        className="mb-5 text-center font-mono text-xs uppercase tracking-widest text-muted"
       >
-        Real tools, real integrations — not mockups
+        Built with
       </motion.p>
 
       <div
@@ -98,12 +98,12 @@ export default function LogoTicker() {
           {track.map((logo, i) => (
             <div
               key={`${logo.name}-${i}`}
-              className="flex shrink-0 items-center gap-2.5 opacity-80 transition-all duration-300 hover:-translate-y-0.5 hover:opacity-100"
+              className="flex shrink-0 items-center gap-2.5 text-muted transition-colors duration-300 hover:text-foreground"
             >
-              <svg viewBox="0 0 24 24" width="24" height="24" fill={logo.hex} aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
                 <path d={logo.d} />
               </svg>
-              <span className="whitespace-nowrap text-sm font-medium text-foreground/90">
+              <span className="whitespace-nowrap text-sm font-medium">
                 {logo.name}
               </span>
             </div>

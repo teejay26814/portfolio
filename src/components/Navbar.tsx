@@ -9,7 +9,6 @@ const links = [
   { href: "#services", label: "Services" },
   { href: "#projects", label: "Work" },
   { href: "#skills", label: "Stack" },
-  { href: "#book", label: "Book" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -29,13 +28,16 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sections = links
-      .map((link) => document.getElementById(link.href.slice(1)))
-      .filter((el): el is HTMLElement => el !== null);
+    // Watch every section (including ones not in the menu, like #book) so the
+    // highlight clears when the visible section has no menu entry.
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("section[id]"));
+    const menuIds = new Set(links.map((link) => link.href));
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+          if (!entry.isIntersecting) continue;
+          const id = `#${entry.target.id}`;
+          setActive(menuIds.has(id) ? id : "");
         }
       },
       { rootMargin: "-40% 0px -55% 0px" }
@@ -52,32 +54,27 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
-      <nav
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-300 sm:px-5 ${
-          scrolled || menuOpen
-            ? "border-border bg-surface/80 shadow-lg shadow-black/30 backdrop-blur-xl"
-            : "border-transparent bg-transparent"
-        }`}
-      >
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled || menuOpen ? "border-border bg-background/95 backdrop-blur" : "border-transparent bg-background/0"
+      }`}
+    >
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-6">
         <a
           href="#home"
-          className="flex items-center gap-2.5 text-base font-semibold tracking-tight"
+          className="font-serif text-2xl leading-none"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="gradient-bg grid h-8 w-8 place-items-center rounded-lg text-xs font-bold text-white">
-            TF
-          </span>
-          <span className="hidden sm:inline">Tolulope Fatoyinbo</span>
+          Tolulope<span className="text-accent-2">.</span>
         </a>
 
-        <ul className="hidden items-center gap-1 text-sm lg:flex">
+        <ul className="hidden items-center gap-7 text-sm md:flex">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className={`rounded-full px-3 py-1.5 transition-colors hover:text-foreground ${
-                  active === link.href ? "bg-white/5 text-foreground" : "text-muted"
+                className={`underline-offset-4 transition-colors hover:text-foreground hover:underline ${
+                  active === link.href ? "text-foreground underline" : "text-muted"
                 }`}
               >
                 {link.label}
@@ -93,7 +90,7 @@ export default function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-muted transition-colors hover:bg-white/5 hover:text-foreground lg:hidden"
+            className="inline-flex items-center justify-center rounded-md p-2 text-muted transition-colors hover:text-foreground md:hidden"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -101,13 +98,13 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <ul className="mx-auto mt-2 max-w-6xl rounded-2xl border border-border bg-surface/95 p-3 shadow-xl shadow-black/40 backdrop-blur-xl lg:hidden">
+        <ul className="border-t border-border px-5 pb-4 pt-1 md:hidden">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`block rounded-xl px-4 py-3 text-sm transition-colors hover:bg-white/5 hover:text-foreground ${
+                className={`block border-b border-border py-3 text-sm last:border-b-0 ${
                   active === link.href ? "text-foreground" : "text-muted"
                 }`}
               >

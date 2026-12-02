@@ -69,38 +69,38 @@ const socials = [
   { icon: WhatsAppIcon, href: WHATSAPP_URL, label: "WhatsApp" },
   { icon: LinkedInIcon, href: LINKEDIN_URL, label: "LinkedIn" },
   { icon: GitHubIcon, href: GITHUB_URL, label: "GitHub" },
-  { icon: XIcon, href: X_URL, label: "X (Twitter)" },
-  { icon: InstagramIcon, href: INSTAGRAM_URL, label: "Instagram (@toluu.ai)" },
+  { icon: XIcon, href: X_URL, label: "X" },
+  { icon: InstagramIcon, href: INSTAGRAM_URL, label: "Instagram" },
 ];
 
 export default function Contact() {
   return (
-    <section id="contact" className="section-glow mx-auto max-w-6xl px-6 pb-10 pt-24 text-center sm:pt-28">
+    <section id="contact" className="mx-auto max-w-6xl px-5 pb-8 pt-20 sm:px-6 sm:pt-28">
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.5 }}
       >
-        <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent-2">
-          <span className="h-px w-6 bg-accent-2/60" />
+        <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted">
+          <span className="text-accent-2">06</span>
+          <span className="h-px w-8 bg-border" />
           Contact
-          <span className="h-px w-6 bg-accent-2/60" />
-        </span>
-        <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-          Have a process you want to automate?
+        </p>
+        <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-[1.1] sm:text-6xl">
+          Got something you&apos;re tired of doing by hand?
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-muted">
-          The fastest way is a free 30-minute call. Prefer to write? Email me or
-          message me on WhatsApp — tell me what you&apos;re doing manually today, and
-          I&apos;ll tell you whether it can be automated.
+        <p className="mt-5 max-w-xl text-lg text-muted">
+          Book a call, or if you&apos;d rather write, send me an email or a WhatsApp
+          message. Tell me what you do manually today and I&apos;ll tell you whether
+          it can be automated.
         </p>
 
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <BookCallButton size="lg" label="Book a free 30-min call" />
           <a
             href={`mailto:${EMAIL}`}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-white/[0.03] px-6 py-4 text-sm font-medium transition-colors hover:border-accent/60 hover:text-foreground"
+            className="inline-flex items-center justify-center gap-2 rounded-md border border-foreground/80 px-5 py-3.5 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
           >
             <Mail size={16} />
             {EMAIL}
@@ -109,33 +109,31 @@ export default function Contact() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-white/[0.03] px-6 py-4 text-sm font-medium transition-colors hover:border-emerald-400/60 hover:text-foreground"
+            className="inline-flex items-center justify-center gap-2 rounded-md border border-foreground/80 px-5 py-3.5 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
           >
             <WhatsAppIcon size={16} />
-            WhatsApp me
+            WhatsApp
           </a>
-        </div>
-
-        <div className="mt-10 flex justify-center gap-3">
-          {socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.label}
-              title={social.label}
-              className="grid h-11 w-11 place-items-center rounded-full border border-border bg-white/[0.03] text-muted transition-all hover:-translate-y-0.5 hover:border-accent/60 hover:text-foreground"
-            >
-              <social.icon size={18} />
-            </a>
-          ))}
         </div>
       </motion.div>
 
-      <footer className="mt-20 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row">
-        <span>© {new Date().getFullYear()} Tolulope Fatoyinbo. All rights reserved.</span>
-        <span>AI agents &amp; automation for small businesses</span>
+      <footer className="mt-24 flex flex-col gap-6 border-t border-border pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <span>© {new Date().getFullYear()} Tolulope Fatoyinbo</span>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          {socials.map((social) => (
+            <li key={social.label}>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+              >
+                <social.icon size={14} />
+                {social.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </footer>
     </section>
   );
