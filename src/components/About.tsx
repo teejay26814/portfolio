@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { PackageCheck, PlayCircle, BellRing } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const highlights = [
   {
@@ -26,52 +27,55 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="about" className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
       <div className="grid gap-12 md:grid-cols-2 md:items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="text-sm font-semibold uppercase tracking-widest text-accent">
-            About
-          </span>
-          <h2 className="mt-4 text-2xl font-semibold leading-snug sm:text-3xl">
-            I turn repetitive business processes into automated systems.
-          </h2>
-          <p className="mt-6 text-muted">
+        <div>
+          <SectionHeading
+            align="left"
+            eyebrow="About"
+            title={
+              <>
+                I turn repetitive business processes into{" "}
+                <span className="gradient-text">automated systems.</span>
+              </>
+            }
+          />
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="-mt-4 text-muted"
+          >
             I work mainly with n8n, Make, and the OpenAI and Anthropic APIs, building
             complete automations: customer support assistants, voice ordering agents,
             lead qualification pipelines, and scheduled workflows that keep data in
             sync. Every system I hand over includes failure alerts and regular
             reports, so you know it&apos;s working — and hear about it immediately when
             something needs attention.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="space-y-4"
-        >
-          {highlights.map((item) => (
-            <div
+        <div className="space-y-4">
+          {highlights.map((item, i) => (
+            <motion.div
               key={item.title}
-              className="flex items-start gap-4 rounded-2xl border border-border bg-surface p-5"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="group flex items-start gap-4 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-accent/40"
             >
-              <div className="rounded-xl border border-border bg-background p-2.5 text-accent">
+              <div className="rounded-xl bg-accent/10 p-2.5 text-accent ring-1 ring-accent/20 transition-colors group-hover:bg-accent/20">
                 <item.icon size={20} />
               </div>
               <div>
                 <h3 className="font-semibold">{item.title}</h3>
                 <p className="mt-1 text-sm text-muted">{item.description}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

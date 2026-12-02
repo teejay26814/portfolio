@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f9fc;
-  --foreground: #0f1b3d;
-  --accent: #1d4ed8;
-  --accent-2: #38bdf8;
-  --muted: #64748b;
-  --border: rgba(15, 27, 61, 0.1);
-  --surface: #ffffff;
+  --background: #07080d;
+  --foreground: #eef1f8;
+  --accent: #7c6cff;
+  --accent-2: #22d3ee;
+  --muted: #8d95aa;
+  --border: rgba(255, 255, 255, 0.08);
+  --surface: #0e111a;
 }
 
 @theme inline {
@@ -24,11 +24,19 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  overflow-x: clip;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: #fff;
 }
 
 .gradient-text {
@@ -38,8 +46,40 @@ body {
   color: transparent;
 }
 
+.gradient-bg {
+  background: linear-gradient(110deg, var(--accent), #5b8cff 55%, var(--accent-2));
+}
+
+/* Faint dotted grid that fades out toward the bottom of the hero. */
+.grid-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 75%);
+}
+
 .section-glow {
-  background: radial-gradient(circle at 50% 0%, rgba(29, 78, 216, 0.08), transparent 60%);
+  background: radial-gradient(circle at 50% 0%, rgba(124, 108, 255, 0.12), transparent 60%);
+}
+
+/* Card with a soft gradient hairline border. */
+.glow-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgba(124, 108, 255, 0.7), rgba(34, 211, 238, 0.35) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
 }
 
 @keyframes ticker {
@@ -52,5 +92,26 @@ body {
 }
 
 .animate-ticker {
-  animation: ticker 32s linear infinite;
+  animation: ticker 36s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-ticker {
+    animation: none;
+  }
 }

@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import MotionProvider from "@/components/MotionProvider";
+import { GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "@/lib/links";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -40,6 +41,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#07080d",
+  colorScheme: "dark",
+};
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -49,10 +55,10 @@ const personJsonLd = {
   email: "mailto:tolu5776@gmail.com",
   image: `${siteUrl}/headshot.jpg`,
   sameAs: [
-    "https://www.linkedin.com/in/tolulope-fatoyinbo",
-    "https://x.com/tea_jayy",
-    "https://www.instagram.com/teea_jayy",
-    "https://github.com/teejay26814",
+    LINKEDIN_URL,
+    X_URL,
+    INSTAGRAM_URL,
+    GITHUB_URL,
   ],
 };
 

@@ -18,16 +18,19 @@ There is no test suite in this repo.
 This is a single-page Next.js 16 (App Router) portfolio site. There is exactly one route (`src/app/page.tsx`), which renders a fixed stack of section components in order:
 
 ```
-Navbar → Hero → About → Skills → Services → Projects → Contact
+Navbar → Hero → LogoTicker → About → Services → Projects → Skills → BookCall → Contact  (+ FloatingBookButton)
 ```
+
+Outbound links (Calendly booking URL, email, WhatsApp, socials) live in `src/lib/links.ts` — change them there, not in components. Booking is intentionally visible without scrolling: the navbar "Book a call" button (shown on every screen size), the hero's primary CTA, and `FloatingBookButton` (visible from page load, hidden only while the `#book` section with the embedded Calendly iframe is on screen).
 
 Each section is a self-contained client component (`"use client"`) in `src/components/`, scroll-linked via matching `id` attributes (`#home`, `#projects`, `#contact`, etc.) that the Navbar and Hero CTAs link to with plain anchor hashes — there is no router-based navigation between sections.
 
 Content is data-driven inline within each component, not pulled from a CMS or external source:
 - `Projects.tsx` — a `projects` array of objects (title, description, tags, image, link). **Order in this array is the literal display order** on the page; reordering the portfolio means reordering this array.
 - `Skills.tsx`, `Services.tsx`, `Contact.tsx` (socials list) follow the same pattern — edit the local array/object, not a config file.
+- Shared section headings use `SectionHeading.tsx`; every booking CTA uses `BookCallButton.tsx`.
 
-Styling is Tailwind CSS v4 using the `@theme inline` mechanism in `src/app/globals.css`, which maps CSS custom properties (`--background`, `--foreground`, `--accent`, `--accent-2`, `--muted`, `--border`, `--surface`) to Tailwind color tokens (`bg-background`, `text-accent`, `border-border`, etc.). Change the site's color palette by editing the `:root` custom properties in `globals.css`, not by hardcoding hex values in components.
+Styling is Tailwind CSS v4 using the `@theme inline` mechanism in `src/app/globals.css`, which maps CSS custom properties (`--background`, `--foreground`, `--accent`, `--accent-2`, `--muted`, `--border`, `--surface`) to Tailwind color tokens (`bg-background`, `text-accent`, `border-border`, etc.). The site is dark-themed. Change the site's color palette by editing the `:root` custom properties in `globals.css`, not by hardcoding hex values in components.
 
 Animations use `framer-motion` (`motion.div`/`motion.a` with `initial`/`whileInView`/`viewport` props) — this is the established pattern for any new section entering the viewport.
 

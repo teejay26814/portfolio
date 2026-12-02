@@ -25,7 +25,7 @@ const logos = [
   },
   {
     name: "OpenRouter",
-    hex: "#6B7280",
+    hex: "#A3AAB8",
     d: "M16.778 1.844v1.919q-.569-.026-1.138-.032-.708-.008-1.415.037c-1.93.126-4.023.728-6.149 2.237-2.911 2.066-2.731 1.95-4.14 2.75-.396.223-1.342.574-2.185.798-.841.225-1.753.333-1.751.333v4.229s.768.108 1.61.333c.842.224 1.789.575 2.185.799 1.41.798 1.228.683 4.14 2.75 2.126 1.509 4.22 2.11 6.148 2.236.88.058 1.716.041 2.555.005v1.918l7.222-4.168-7.222-4.17v2.176c-.86.038-1.611.065-2.278.021-1.364-.09-2.417-.357-3.979-1.465-2.244-1.593-2.866-2.027-3.68-2.508.889-.518 1.449-.906 3.822-2.59 1.56-1.109 2.614-1.377 3.978-1.466.667-.044 1.418-.017 2.278.02v2.176L24 6.014Z",
   },
   {
@@ -40,7 +40,7 @@ const logos = [
   },
   {
     name: "Notion",
-    hex: "#000000",
+    hex: "#FFFFFF",
     d: "M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z",
   },
   {
@@ -74,7 +74,7 @@ const track = [...logos, ...logos];
 
 export default function LogoTicker() {
   return (
-    <section aria-label="Tools and platforms I build with" className="border-y border-border bg-surface py-10">
+    <section aria-label="Tools and platforms I build with" className="border-y border-border bg-surface/60 py-10">
       <motion.p
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -98,12 +98,12 @@ export default function LogoTicker() {
           {track.map((logo, i) => (
             <div
               key={`${logo.name}-${i}`}
-              className="flex shrink-0 items-center gap-2.5 opacity-90 transition-transform duration-300 hover:-translate-y-0.5 hover:opacity-100"
+              className="flex shrink-0 items-center gap-2.5 opacity-80 transition-all duration-300 hover:-translate-y-0.5 hover:opacity-100"
             >
               <svg viewBox="0 0 24 24" width="24" height="24" fill={logo.hex} aria-hidden="true">
                 <path d={logo.d} />
               </svg>
-              <span className="whitespace-nowrap text-sm font-medium text-foreground">
+              <span className="whitespace-nowrap text-sm font-medium text-foreground/90">
                 {logo.name}
               </span>
             </div>

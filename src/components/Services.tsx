@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Bot, Workflow, MessageSquare, Cog } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const services = [
   {
@@ -32,21 +33,14 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="mx-auto max-w-6xl px-6 py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6 }}
-        className="mb-12 text-center"
-      >
-        <span className="text-sm font-semibold uppercase tracking-widest text-accent">
-          Services
-        </span>
-        <h2 className="mt-4 text-2xl font-semibold sm:text-3xl">What I can build for you</h2>
-      </motion.div>
+    <section id="services" className="relative mx-auto max-w-6xl px-6 py-24 sm:py-28">
+      <SectionHeading
+        eyebrow="Services"
+        title="What I can build for you"
+        subtitle="Pick the bottleneck that costs you the most time. I'll design the system, build it, and hand it over with monitoring switched on."
+      />
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         {services.map((service, i) => (
           <motion.div
             key={service.title}
@@ -54,13 +48,20 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="group rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5"
+            className="group relative overflow-hidden rounded-2xl border border-border bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10"
           >
-            <div className="mb-4 inline-flex rounded-xl border border-border bg-background p-3 text-accent">
-              <service.icon size={22} />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent/0 blur-3xl transition-colors duration-500 group-hover:bg-accent/20"
+            />
+            <div className="flex items-start justify-between">
+              <div className="inline-flex rounded-xl bg-accent/10 p-3 text-accent ring-1 ring-accent/20">
+                <service.icon size={22} />
+              </div>
+              <span className="font-mono text-xs text-muted/60">0{i + 1}</span>
             </div>
-            <h3 className="text-lg font-semibold">{service.title}</h3>
-            <p className="mt-2 text-sm text-muted">{service.description}</p>
+            <h3 className="mt-5 text-lg font-semibold">{service.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
           </motion.div>
         ))}
       </div>

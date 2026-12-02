@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, ArrowUpRight } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const featured = {
   title: "BrightSmile Dental — WhatsApp Lead to Booking Suite",
@@ -91,29 +92,34 @@ function CaseStudy({
   solution: string;
   result: string;
 }) {
+  const rows = [
+    { label: "Problem", text: problem, dot: "bg-rose-400" },
+    { label: "Built", text: solution, dot: "bg-accent" },
+    { label: "Result", text: result, dot: "bg-emerald-400" },
+  ];
   return (
-    <div className="mt-3 space-y-2 text-sm text-muted">
-      <p>
-        <span className="font-medium text-foreground">The problem: </span>
-        {problem}
-      </p>
-      <p>
-        <span className="font-medium text-foreground">What I built: </span>
-        {solution}
-      </p>
-      <p>
-        <span className="font-medium text-foreground">The result: </span>
-        {result}
-      </p>
-    </div>
+    <dl className="mt-4 space-y-3 text-sm text-muted">
+      {rows.map((row) => (
+        <div key={row.label}>
+          <dt className="mb-0.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-foreground/80">
+            <span className={`h-1.5 w-1.5 rounded-full ${row.dot}`} />
+            {row.label}
+          </dt>
+          <dd className="leading-relaxed">{row.text}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
 function Tags({ tags }: { tags: string[] }) {
   return (
-    <div className="mt-4 flex flex-wrap gap-2">
+    <div className="mt-5 flex flex-wrap gap-1.5">
       {tags.map((tag) => (
-        <span key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted">
+        <span
+          key={tag}
+          className="rounded-md border border-border bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-muted"
+        >
           {tag}
         </span>
       ))}
@@ -123,31 +129,38 @@ function Tags({ tags }: { tags: string[] }) {
 
 function WatchDemo() {
   return (
-    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">
+    <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-2 transition-colors group-hover:text-foreground">
       <Play size={14} className="fill-current" />
       Watch the demo
+      <ArrowUpRight
+        size={14}
+        className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      />
+    </span>
+  );
+}
+
+function PlayBadge() {
+  return (
+    <span className="absolute inset-0 grid place-items-center bg-background/0 transition-colors duration-300 group-hover:bg-background/40">
+      <span className="grid h-14 w-14 scale-90 place-items-center rounded-full bg-white/90 text-background opacity-0 shadow-xl transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+        <Play size={20} className="ml-0.5 fill-current" />
+      </span>
     </span>
   );
 }
 
 const cardHover =
-  "transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5";
+  "transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10";
 
 export default function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6 }}
-        className="mb-12 text-center"
-      >
-        <span className="text-sm font-semibold uppercase tracking-widest text-accent">
-          Projects
-        </span>
-        <h2 className="mt-4 text-2xl font-semibold sm:text-3xl">Selected work</h2>
-      </motion.div>
+    <section id="projects" className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
+      <SectionHeading
+        eyebrow="Selected work"
+        title="Systems running for real businesses"
+        subtitle="Every build below has a recorded walkthrough — click any card to watch it run."
+      />
 
       <motion.a
         href={featured.link}
@@ -157,23 +170,24 @@ export default function Projects() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5 }}
-        className={`group mb-6 grid overflow-hidden rounded-2xl border border-border bg-surface md:grid-cols-2 ${cardHover}`}
+        className={`glow-border group mb-6 grid overflow-hidden rounded-3xl border border-border bg-surface md:grid-cols-2 ${cardHover}`}
       >
-        <div className="relative min-h-64 w-full overflow-hidden border-b border-border bg-surface md:border-b-0 md:border-r">
+        <div className="relative min-h-64 w-full overflow-hidden border-b border-border bg-background md:border-b-0 md:border-r">
           <Image
             src={featured.image}
             alt={featured.imageAlt}
             fill
             quality={95}
             sizes="(max-width: 768px) 100vw, 576px"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
+          <PlayBadge />
         </div>
-        <div className="flex flex-col p-6 sm:p-8">
-          <span className="mb-3 inline-flex w-fit rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
+        <div className="flex flex-col p-6 sm:p-9">
+          <span className="gradient-bg mb-4 inline-flex w-fit rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
             Featured project
           </span>
-          <h3 className="text-xl font-semibold">{featured.title}</h3>
+          <h3 className="text-xl font-semibold leading-snug sm:text-2xl">{featured.title}</h3>
           <CaseStudy
             problem={featured.problem}
             solution={featured.solution}
@@ -193,22 +207,23 @@ export default function Projects() {
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
-            className={`group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface ${cardHover}`}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
+            className={`group flex flex-col overflow-hidden rounded-3xl border border-border bg-surface ${cardHover}`}
           >
-            <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-surface">
+            <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-background">
               <Image
                 src={project.image}
                 alt={project.imageAlt}
                 fill
                 quality={95}
                 sizes="(max-width: 640px) 100vw, (max-width: 1152px) 50vw, 550px"
-                className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
               />
+              <PlayBadge />
             </div>
-            <div className="flex flex-1 flex-col p-6">
-              <h3 className="text-lg font-semibold">{project.title}</h3>
+            <div className="flex flex-1 flex-col p-6 sm:p-7">
+              <h3 className="text-lg font-semibold leading-snug">{project.title}</h3>
               <CaseStudy
                 problem={project.problem}
                 solution={project.solution}
